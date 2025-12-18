@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Horror</title>
+<style>
+body { margin:0; padding:24px; background:#000; color:#eee; font-family:'Courier New', Courier, monospace; }
+h1 { letter-spacing: 2px; font-size: 1.8em; margin-bottom: 16px; }
+.chat-box { background:#111; border:1px solid #333; padding:16px; margin-bottom:16px; border-radius:8px; }
+.friend { color:#ff4c4c; }
+.you { color:#4ec9f1; }
+input, button { width:100%; padding:14px; margin-top:12px; font-size:16px; border-radius:6px; }
+input { background:#111; color:#eee; border:1px solid #444; }
+button { background:#ff4c4c; color:#fff; border:none; font-weight:bold; cursor:pointer; }
+button:hover { background:#ff6969; }
+img { max-width:100%; border-radius:8px; margin:12px 0; }
+</style>
+</head>
+<body>
+
+<h1>The Last Horror</h1>
+
+<!-- Level 1 -->
+<section id="l1" class="chat-box active">
+  <p class="friend"><strong>???:</strong> You’re here. Good. First, prove your mind:  
+  “I speak without a mouth and hear without ears. I have nobody, but I come alive with wind. What am I?”</p>
+  <input id="a1" placeholder="Answer">
+  <button onclick="check1()">Send</button>
+</section>
+
+<!-- Level 2 -->
+<section id="l2" class="chat-box" style="display:none">
+  <p class="friend"><strong>???:</strong> Good. Just soak in this atmosphere:</p>
+  <img src="https://drive.google.com/uc?export=view&id=1zIbZZ-4RhWOj6uIfdU35Uqgxx5cD9mUj" alt="Creepy background 1">
+  <p>Next riddle:</p>
+  <input id="a2" placeholder="Answer">
+  <button onclick="check2()">Send</button>
+</section>
+
+<!-- Level 3 -->
+<section id="l3" class="chat-box" style="display:none">
+  <p class="friend"><strong>???:</strong> Feeling the tension? Here’s another scene:</p>
+  <img src="https://drive.google.com/uc?export=view&id=1KJwUGJx4cuMlMkszgDdw2BgW1EN4BJra" alt="Creepy background 2">
+  <p>Next riddle:</p>
+  <input id="a3" placeholder="Answer">
+  <button onclick="check3()">Send</button>
+</section>
+
+<!-- Level 4 -->
+<section id="l4" class="chat-box" style="display:none">
+  <p class="friend"><strong>???:</strong> Almost there… last eerie scene:</p>
+  <img src="https://drive.google.com/uc?export=view&id=1__C0kfvvk547Isqrn28SgCjq5Q2q4EyB" alt="Creepy background 3">
+  <p>What single word connects all clues?</p>
+  <input id="a4" placeholder="Answer">
+  <button onclick="check4()">Send</button>
+</section>
+
+<!-- Level 5 -->
+<section id="l5" class="chat-box" style="display:none">
+  <p class="friend"><strong>???:</strong> One final word… type <strong>horrific</strong> to see the ultimate reveal.</p>
+  <img src="https://drive.google.com/uc?export=view&id=YOUR_LEVEL5_FILE_ID" alt="Final horror background">
+  <input id="a5" placeholder="Answer">
+  <button onclick="check5()">Reveal</button>
+</section>
+
+<script>
+function show(hide, showId) {
+  document.getElementById(hide).style.display="none";
+  document.getElementById(showId).style.display="block";
+  window.scrollTo(0,0);
+}
+
+function check1() { if(a1.value.toLowerCase().trim()==="echo") show("l1","l2"); else alert("Think harder…"); }
+function check2() { if(a2.value.toLowerCase().trim()==="red") show("l2","l3"); else alert("Next riddle… focus."); }
+function check3() { if(a3.value.toLowerCase().trim()==="void") show("l3","l4"); else alert("Focus on the story…"); }
+function check4() { if(a4.value.toLowerCase().trim()==="fear") show("l4","l5"); else alert("Combine all clues."); }
+function check5() { if(a5.value.toLowerCase().trim()==="horrific") window.location.href="https://drive.google.com/file/d/1NNWO6S75YPoo9SKmgDZsBdjxpqfOrUe_/view"; else alert("Type 'horrific' to reveal."); }
+</script>
+
+</body>
+  </html>
